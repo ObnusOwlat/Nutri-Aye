@@ -1,0 +1,256 @@
+/* buttons-forms.css - Botones, formularios y tarjetas */
+
+/* ===========================================
+   COMPONENTS.CSS - UI Components
+   =========================================== */
+
+/* ===========================================
+   BUTTONS
+   =========================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: 10px var(--space-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn__icon {
+    font-size: var(--font-size-md);
+}
+
+/* Primary Button - flat green, as the portal's */
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+}
+
+/* Secondary Button */
+.btn--secondary {
+    background-color: var(--color-bg-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background-color: var(--color-bg);
+    border-color: var(--color-border-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Danger Button */
+.btn--danger {
+    background: var(--color-danger);
+    color: var(--color-text-inverse);
+}
+
+.btn--danger:hover:not(:disabled) {
+    background: var(--color-danger-dark);
+}
+
+/* Small Button */
+.btn--sm {
+    padding: 6px var(--space-sm);
+    font-size: var(--font-size-xs);
+}
+
+/* Icon Button */
+.btn--icon {
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    width: 40px;
+    height: 40px;
+}
+
+/* ===========================================
+   FORM ELEMENTS
+   =========================================== */
+
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 12px var(--space-md);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-alt);
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+    transition: all var(--transition-fast);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(47, 107, 79, 0.15);
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.form-input--error {
+    border-color: var(--color-danger);
+}
+
+.form-error {
+    color: var(--color-danger);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-xs);
+    font-weight: 500;
+}
+
+.form-hint {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-xs);
+}
+
+/* Checkbox */
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* ===========================================
+   CARDS
+   =========================================== */
+
+.card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-dark);
+}
+
+.card--clickable {
+    cursor: pointer;
+}
+
+.card--clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.card__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.card__subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-top: 2px;
+}
+
+.card__body {
+    color: var(--color-text);
+}
+
+.card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+}
+
+/* ---- Auditoría visual: sistema de iconos en SVG ---- */
+/* Antes los iconos eran emojis (se ven distinto en cada sistema) y el de
+   imprimir era un cuadrado negro literal (&#9632;). */
+.icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    vertical-align: -0.17em;
+}
+
+.tabs__icon .icon { width: 21px; height: 21px; }
+.btn__icon .icon { width: 15px; height: 15px; vertical-align: -0.2em; }
+
+/* Botón de acción destructiva en listas: el rojo pleno se reserva para la
+   confirmación final; en las filas va discreto y sólo se enciende al apuntarlo. */
+.btn--quiet-danger {
+    background: transparent;
+    color: var(--color-danger-dark);
+    border: 1px solid var(--color-border-dark);
+    box-shadow: none;
+}
+
+.btn--quiet-danger:hover:not(:disabled),
+.btn--quiet-danger:focus-visible {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-text-inverse);
+}

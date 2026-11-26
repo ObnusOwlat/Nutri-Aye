@@ -1,0 +1,49 @@
+/* date-field.css - Campo de fecha único (texto dd/mm/aaaa + calendario) */
+.date-field {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+/* Ancho mínimo para que quepa dd/mm/aaaa con su padding, aun dentro de filas flex angostas */
+.date-field__text {
+    flex: 1 1 7.5rem;
+    min-width: 7.5rem;
+}
+.date-field__text[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+.date-field__btn {
+    flex: 0 0 auto;
+    padding: 0 8px;
+    line-height: 1;
+}
+.date-field__btn .icon {
+    width: 18px;
+    height: 18px;
+}
+/* El selector nativo queda vivo (para showPicker) pero invisible */
+.date-field__native {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
+    padding: 0;
+}
+.date-field__error {
+    flex: 0 0 100%;
+    color: var(--color-danger);
+    font-size: 0.85em;
+}
+.activity__date {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}

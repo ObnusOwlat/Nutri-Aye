@@ -1,0 +1,154 @@
+/* print-docs.css - Printed documents (print-core.js): only #print-area is printed */
+
+.print-area { display: none; }
+
+/* What is printed keeps the palette and fonts it always had: the screen's style (as the portal's) does not reach it */
+.print-area {
+    --color-primary: #22c55e;
+    --color-primary-dark: #16a34a;
+    --color-primary-light: #dcfce7;
+    --color-secondary: #64748b;
+    --color-text: #1e293b;
+    --color-text-light: #64748b;
+    --color-text-muted: #94a3b8;
+    --color-border: #e2e8f0;
+    --color-border-dark: #cbd5e1;
+    --color-bg: #f8fafc;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-family-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+}
+@media print {
+    body.printing-document > *:not(.print-area) { display: none !important; }
+    body.printing-document .print-area { display: block !important; }
+    /* Printing from the browser menu: never the screen, a hint instead */
+    body:not(.printing-document) > * { display: none !important; }
+    body:not(.printing-document)::before {
+        content: 'Para imprimir usá el botón «🖨 Imprimir» de la ficha del paciente, del planificador o de cada receta.';
+        display: block; font: 12pt Arial, sans-serif; padding: 20mm 0;
+    }
+    @page { size: A4; margin: 15mm; }
+}
+
+/* Documents for the patient: sober, readable in black and white (color only in lines and titles) */
+.pdoc {
+    --pdoc-accent: #166534;
+    font: 10.5pt/1.45 'Inter', Arial, Helvetica, sans-serif;
+    color: #111;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    orphans: 3;
+    widows: 3;
+}
+.pdoc h1, .pdoc h2, .pdoc h3 { font-family: 'Poppins', Arial, Helvetica, sans-serif; color: #111; break-after: avoid; }
+.pdoc p { margin: 0; }
+
+.pdoc__head {
+    display: flex; align-items: center; gap: 12pt;
+    padding-bottom: 6pt; border-bottom: 2pt solid var(--pdoc-accent);
+}
+.pdoc__logo { max-height: 20mm; max-width: 60mm; object-fit: contain; }
+.pdoc__org { display: flex; flex-direction: column; font-size: 9pt; color: #444; }
+.pdoc__org strong { font-size: 13pt; color: #111; }
+
+.pdoc__title { margin: 10pt 0 8pt; }
+.pdoc__title h1 { font-size: 16pt; margin: 0; }
+.pdoc__patient { font-size: 12pt; font-weight: 600; }
+.pdoc__subtitle { font-size: 9.5pt; color: #444; }
+
+.pdoc__section { margin-top: 10pt; }
+.pdoc__section h2 {
+    font-size: 12pt; margin: 0 0 5pt; padding-bottom: 2pt;
+    border-bottom: 1pt solid var(--pdoc-accent); color: var(--pdoc-accent);
+}
+.pdoc__section--break { break-before: page; }
+.pdoc__block { break-inside: avoid; }
+.pdoc__muted { color: #555; }
+.pdoc__note { white-space: pre-line; }
+
+.pdoc-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.pdoc-table thead { display: table-header-group; }
+.pdoc-table tr { break-inside: avoid; }
+.pdoc-table th { text-align: left; font-weight: 600; border-bottom: 1pt solid #333; padding: 2pt 4pt; }
+.pdoc-table td { border-bottom: 0.5pt solid #bbb; padding: 2pt 4pt; vertical-align: top; }
+.pdoc-table .num { text-align: right; white-space: nowrap; }
+
+.pdoc__foot {
+    margin-top: 14pt; padding-top: 4pt; border-top: 0.5pt solid #999;
+    font-size: 8.5pt; color: #555; break-inside: avoid;
+}
+
+/* Logo y color, in Datos del consultorio */
+.print-brand { margin-top: var(--space-lg); }
+.print-brand__row { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.print-brand__preview {
+    width: 180px; height: 72px; display: flex; align-items: center; justify-content: center;
+    border: 1px dashed var(--color-border-dark); border-radius: var(--radius-md); background: #fff;
+}
+.print-brand__preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.print-brand__actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.print-brand__color { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--font-size-sm); }
+
+/* Plan semanal (print-plan.js) */
+.pdoc-week { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 12pt; }
+.pdoc-day { border: 0.75pt solid #bbb; border-radius: 3pt; padding: 5pt 7pt; }
+.pdoc-day h3 {
+    font-size: 11pt; margin: 0 0 3pt; padding-bottom: 2pt; border-bottom: 1pt solid var(--pdoc-accent);
+    display: flex; justify-content: space-between; align-items: baseline;
+}
+.pdoc-day small { font-family: 'Inter', Arial, sans-serif; font-weight: 400; font-size: 8.5pt; color: #555; }
+.pdoc-day dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2pt 8pt; font-size: 9.5pt; }
+.pdoc-day dt { font-weight: 600; color: #333; }
+.pdoc-day dd { margin: 0; }
+/* Activity: the name over its detail (exercise names are long) */
+.pdoc-day--activity dl { display: block; }
+.pdoc-day--activity dd { margin-bottom: 3pt; color: #333; }
+.pdoc-day--activity small { white-space: nowrap; }
+
+/* Patient summary (print-patient.js) */
+.pdoc-summary { display: grid; grid-template-columns: 40mm 1fr; gap: 3pt 10pt; margin: 0; }
+.pdoc-summary dt { font-weight: 600; color: #333; }
+.pdoc-summary dd { margin: 0; }
+.pdoc-week__avg { margin-top: 6pt; text-align: right; }
+
+/* The "Imprimir" window */
+.print-dialog fieldset { border: 0; padding: 0; margin: 0 0 var(--space-md); display: grid; gap: var(--space-xs); }
+.print-dialog label { display: block; cursor: pointer; }
+.print-dialog label input { margin-right: var(--space-xs); }
+.print-dialog label small { display: block; margin-left: 1.6em; }
+.print-dialog label[hidden] { display: none; }
+.print-dialog__hint { font-size: var(--font-size-sm); margin: 0; }
+
+/* Receta y recetario (print-recipe.js) */
+.pdoc-recipe { margin-bottom: 12pt; padding-bottom: 8pt; border-bottom: 0.5pt solid #ccc; }
+.pdoc-recipe:last-child { border-bottom: 0; }
+.pdoc-recipe__name { font-size: 12pt; margin: 0 0 4pt; display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; break-after: avoid; }
+h2.pdoc-recipe__name { font-size: 14pt; }
+.pdoc-recipe__name small { font-family: 'Inter', Arial, sans-serif; font-size: 8.5pt; font-weight: 500; color: #555; text-transform: uppercase; }
+.pdoc-recipe__foods { break-inside: avoid; max-width: 120mm; }
+.pdoc-recipe h4 { font-size: 10pt; margin: 6pt 0 2pt; color: var(--pdoc-accent); break-after: avoid; }
+.pdoc-recipe__allergens, .pdoc-recipe__nutrition { margin-top: 4pt; font-size: 9.5pt; }
+
+/* Lista de compras (print-shopping.js) */
+.pdoc-shopping { column-count: 2; column-gap: 14pt; }
+.pdoc-shopping__group { break-inside: avoid; margin-bottom: 8pt; }
+.pdoc-shopping__group h3 { font-size: 10pt; margin: 0 0 2pt; color: var(--pdoc-accent); }
+.pdoc-shopping ul { list-style: none; margin: 0; padding: 0; font-size: 9.5pt; }
+.pdoc-shopping li { display: flex; align-items: baseline; gap: 5pt; padding: 1.5pt 0; border-bottom: 0.5pt dotted #bbb; }
+.pdoc-shopping__box { flex: none; width: 7pt; height: 7pt; border: 0.75pt solid #333; border-radius: 1pt; transform: translateY(1pt); }
+.pdoc-shopping__name { flex: 1; }
+.pdoc-shopping__qty { white-space: nowrap; font-weight: 600; }
+.pdoc-shopping__note { font-size: 8.5pt; margin-bottom: 6pt; }
+
+/* Evolución de medidas (print-progress.js) */
+.pdoc-progress__chart { margin: 0 0 10pt; }
+.pdoc-progress__chart figcaption { font-size: 9pt; font-weight: 600; color: #333; margin-bottom: 2pt; }
+.pdoc-progress__chart svg { width: 100%; height: auto; max-height: 60mm; }
+.pdoc-progress__chart .grid { stroke: #ccc; stroke-width: 0.75; }
+.pdoc-progress__chart .line { fill: none; stroke: var(--pdoc-accent); stroke-width: 2; }
+.pdoc-progress__chart .dot { fill: #fff; stroke: var(--pdoc-accent); stroke-width: 2; }
+.pdoc-progress__chart .axis { font-size: 10px; fill: #555; }
+.pdoc-progress__chart .value { font-size: 10px; font-weight: 600; fill: #111; }
+.pdoc-progress__table tbody tr:last-child:not(:only-child) td { border-top: 1pt solid #333; }

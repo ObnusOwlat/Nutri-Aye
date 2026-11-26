@@ -1,0 +1,142 @@
+/* patient-overview.css - Resumen y formulario del paciente */
+
+/* ===========================================
+   PATIENT OVERVIEW
+   =========================================== */
+
+.patient-overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.patient-overview__section {
+    padding: var(--space-lg);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+.patient-overview__section h4 {
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+}
+
+.patient-overview__section--warning {
+    border-left: 4px solid var(--color-warning);
+    background: rgba(255, 152, 0, 0.05);
+}
+
+.patient-overview__section--success {
+    border-left: 4px solid var(--color-success);
+    background: rgba(47, 107, 79, 0.05);
+}
+
+.patient-info-list {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-sm) var(--space-md);
+}
+
+.patient-info-list dt {
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+.patient-info-list dd {
+    color: var(--color-text);
+    margin: 0;
+}
+
+.patient-allergies {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.patient-allergies li {
+    font-size: var(--font-size-sm);
+}
+
+.patient-allergies li strong {
+    color: var(--color-danger);
+}
+
+.patient-conditions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.patient-conditions li {
+    font-size: var(--font-size-sm);
+}
+
+/* ===========================================
+   PATIENT FORM
+   =========================================== */
+
+.patient-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.patient-form__section {
+    padding: var(--space-md);
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.patient-form__section:last-child {
+    margin-bottom: 0;
+}
+
+.patient-form__section-title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.patient-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.patient-form__row:last-child {
+    margin-bottom: 0;
+}
+
+/* Portal del paciente: acceso por Google, dentro de la ficha */
+.patient-portal p { margin: 0 0 var(--space-sm); }
+
+.portal-form { margin-top: var(--space-md); }
+
+.portal-form__label {
+    display: block;
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+.portal-form__label input {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.portal-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}

@@ -1,0 +1,76 @@
+/* catalog.css - Alimentos tab: own/catalog views, food rows, pager and food profile */
+
+.catalog-views { display: flex; gap: var(--space-xs); margin: var(--space-md) 0 var(--space-sm); border-bottom: 1px solid var(--color-border); }
+.catalog-views__btn {
+    background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--space-sm) var(--space-md);
+    font: 600 var(--font-size-sm) var(--font-family); color: var(--color-text-light); cursor: pointer;
+}
+.catalog-views__btn.active { color: var(--color-primary-dark); border-bottom-color: var(--color-primary); }
+.catalog-search { display: flex; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.catalog-search .form-input { flex: 1; }
+.catalog-search .form-select { width: auto; min-width: 180px; }
+.catalog-pager { display: flex; justify-content: center; align-items: center; gap: var(--space-md); margin: var(--space-md) 0; font-size: var(--font-size-sm); color: var(--color-text-light); }
+
+.food-list__note { font-size: var(--font-size-xs); color: var(--color-text-muted); margin: var(--space-sm) 0; text-align: right; }
+.food-list { list-style: none; margin: 0; padding: 0; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; }
+.food-row { display: flex; align-items: center; gap: var(--space-sm); border-bottom: 1px solid var(--color-border); }
+.food-row:last-child { border-bottom: 0; }
+.food-row__main {
+    flex: 1; display: grid; grid-template-columns: 120px 1fr 90px 190px; align-items: center; gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md); background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.food-row__main:hover { background: var(--color-bg); }
+.food-row__name { font-weight: 500; }
+.food-row__source { margin-left: var(--space-sm); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.food-row__kcal { font-weight: 600; color: var(--color-primary-dark); text-align: right; }
+.food-row__macros { font-size: var(--font-size-sm); color: var(--color-text-light); }
+.food-row__actions { display: flex; gap: var(--space-xs); padding-right: var(--space-md); }
+
+.food-detail__meta { color: var(--color-text-light); font-size: var(--font-size-sm); display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap; }
+.food-detail__columns { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-lg); margin-top: var(--space-md); }
+.food-detail h4 { margin: 0 0 var(--space-sm); font-family: var(--font-family-heading); }
+.food-detail h4 small { font-weight: 400; color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.food-detail h5 { margin: var(--space-md) 0 var(--space-xs); color: var(--color-primary-dark); text-transform: uppercase; font-size: var(--font-size-xs); letter-spacing: .05em; }
+.food-detail__table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+.food-detail__table td { padding: 5px 0; border-bottom: 1px solid var(--color-border); }
+.food-detail__table td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.food-detail__table small { font-weight: 400; color: var(--color-text-muted); }
+.food-detail__portions { list-style: none; margin: 0; padding: 0; font-size: var(--font-size-sm); }
+.food-detail__portions li { display: flex; justify-content: space-between; gap: var(--space-md); padding: 5px 0; border-bottom: 1px solid var(--color-border); }
+.food-detail__all { margin-top: var(--space-lg); }
+.food-detail__all summary { cursor: pointer; font-weight: 600; color: var(--color-primary-dark); }
+.food-detail__actions { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-border); }
+
+@media (max-width: 768px) {
+    .food-row__main { grid-template-columns: 1fr auto; }
+    .food-row__macros, .food-row__main .category-badge { display: none; }
+    .food-detail__columns { grid-template-columns: 1fr; }
+}
+
+.food-py { font-size: .9em; }
+
+/* Allergens: food profile toggles, recipe summary and chips */
+.food-allergens { margin-top: var(--space-md); }
+.food-allergens__list { display: flex; flex-wrap: wrap; gap: 6px; }
+.food-allergen { border: 1px solid var(--color-border); background: var(--color-bg-card); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: var(--font-size-xs); cursor: pointer; color: var(--color-text-light); }
+.food-allergen--on { background: var(--color-danger-bg); border-color: var(--color-danger); color: var(--color-danger-dark); font-weight: 600; }
+.recipe-allergens { background: var(--color-danger-bg); color: var(--color-danger-dark); border-radius: 8px; padding: 6px 10px; margin: 0 0 var(--space-sm); font-size: var(--font-size-sm); }
+.recipe-allergens small { color: var(--color-text-light); }
+.food-row__name .allergen-chip { background: var(--color-danger-bg); color: var(--color-danger-dark); border-radius: 999px; padding: 0 6px; margin-left: 4px; font-size: var(--font-size-xs); font-weight: 600; }
+
+/* La marca, antes del nombre: identifica el producto de góndola. Se distingue
+   del nombre sin competir con él. */
+.food-row__brand { font-weight: 600; color: var(--color-text-light); }
+
+/* El tamaño del envase: dato de góndola, se lee pero no compite con el nombre. */
+.food-row__pack {
+    margin-left: var(--space-sm);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0 5px;
+    white-space: nowrap;
+}
+
+.food-detail__credit { color: var(--color-text-light); font-size: var(--font-size-sm); margin: 0 0 var(--space-sm); }

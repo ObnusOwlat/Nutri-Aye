@@ -1,0 +1,302 @@
+/* ingredients.css - Lista de alimentos y paneles de nutrientes */
+
+/* ===========================================
+   INGREDIENTS LIST
+   =========================================== */
+
+.ingredients__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.ingredients__actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.ingredients__list {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+/* Nutrition Panel - Food Label Style */
+.nutrition-panel {
+    background: var(--color-bg);
+    border: 2px solid var(--color-text);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.nutrition-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--color-text);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.nutrition-panel__title {
+    font-size: var(--font-size-xl);
+    font-weight: 900;
+}
+
+.nutrition-panel__serving {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+.nutrition-panel__section {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nutrition-panel__section:last-child {
+    border-bottom: none;
+}
+
+.nutrition-panel__label {
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-xs);
+}
+
+.nutrition-panel__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+}
+
+.nutrition-panel__row--main {
+    font-weight: 700;
+    font-size: var(--font-size-md);
+    border-top: 4px solid var(--color-text);
+    padding-top: var(--space-sm);
+    margin-top: var(--space-xs);
+}
+
+.nutrition-panel__row--sub {
+    padding-left: var(--space-lg);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+.nutrition-panel__row span:first-child {
+    flex: 1;
+}
+
+.nutrition-input {
+    width: 80px;
+    padding: var(--space-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    text-align: right;
+    font-size: var(--font-size-sm);
+}
+
+.nutrition-panel__row--main .nutrition-input {
+    width: 100px;
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+/* Label photo (alta de alimentos) */
+.label-scan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    margin-bottom: var(--space-md);
+    border: 1px dashed var(--color-border-dark);
+    border-radius: 8px;
+}
+
+.label-scan__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.label-scan__actions .form-input {
+    flex: 1 1 12rem;
+    width: auto;
+}
+
+.label-scan__serving {
+    display: grid;
+    grid-template-columns: 1fr 6rem;
+    gap: var(--space-xs);
+}
+
+.label-warnings {
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm);
+    border-left: 4px solid var(--color-warning);
+    background: var(--color-bg-alt);
+    font-size: var(--font-size-sm);
+}
+
+.label-warnings[hidden] {
+    display: none;
+}
+
+.label-warnings ul {
+    margin: 0 0 var(--space-xs);
+    padding-left: var(--space-md);
+}
+
+.label-warnings__bloqueo {
+    color: var(--color-danger);
+}
+
+.label-warnings__ack {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 600;
+}
+
+.field--warning {
+    border-color: var(--color-warning) !important;
+    background: color-mix(in srgb, var(--color-warning) 12%, transparent);
+}
+
+/* ===========================================
+   ALIMENTOS: franja superior, fila compacta y columna de filtros angosta
+   Solo dentro de la pestaña (#tab-ingredients). El selector de alimentos del editor de recetas no cambia.
+   =========================================== */
+
+#tab-ingredients .ingredients__bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-md);
+}
+#tab-ingredients .ingredients__title { margin: 0; white-space: nowrap; }
+#tab-ingredients .ingredients__views { margin: 0; border-bottom: 0; }
+#tab-ingredients .ingredients__search { flex: 1 1 240px; min-width: 0; margin: 0; }
+#tab-ingredients .ingredients__search .form-input { flex: 1; min-width: 0; }
+#tab-ingredients .ingredients__actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+#tab-ingredients .ingredients__actions .btn { white-space: nowrap; }
+
+#tab-ingredients .ingredients__layout { grid-template-columns: 220px minmax(0, 1fr); }
+
+/* Una fila por alimento, unos 42-44 px: Categoría · Nombre (con marca, envase y alérgenos) · kcal · P·C·G · acciones */
+#tab-ingredients .food-row__main {
+    grid-template-columns: 128px minmax(0, 1fr) 84px 150px;
+    gap: var(--space-sm);
+    padding: 5px var(--space-md);
+    min-height: 42px;
+    align-items: center;
+    font-size: var(--font-size-sm);
+    line-height: 1.3;
+    min-width: 0;
+}
+#tab-ingredients .food-row__main .category-badge { justify-self: start; white-space: nowrap; }
+#tab-ingredients .food-row__name {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow: hidden;
+}
+#tab-ingredients .food-row__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#tab-ingredients .food-row__name .allergen-chip { flex-shrink: 0; white-space: nowrap; margin-left: 0; }
+#tab-ingredients .food-row__kcal,
+#tab-ingredients .food-row__macros { white-space: nowrap; }
+#tab-ingredients .food-row__macros { font-size: var(--font-size-xs); }
+#tab-ingredients .food-row__actions { gap: 6px; }
+#tab-ingredients .food-row__actions .btn { padding: 2px 8px; font-size: 12px; }
+
+/* Alérgenos: en escritorio, tres chips y el «+N» con el resto en el título; en celular, todos */
+#tab-ingredients .allergen-chip--extra { display: none; }
+#tab-ingredients .food-row__source,
+#tab-ingredients .food-row__pack { white-space: nowrap; }
+
+@media (max-width: 768px) {
+    #tab-ingredients .ingredients__layout { grid-template-columns: 1fr; }
+    #tab-ingredients .ingredients__title { flex: 1 0 100%; }
+    /* Acciones: ocupan el ancho y se acomodan en líneas; ningún botón queda cortado */
+    #tab-ingredients .ingredients__actions { flex: 1 1 100%; }
+    #tab-ingredients .ingredients__actions .btn { flex: 1 1 auto; }
+    /* Filtros: dos columnas en celular, para que la lista de alérgenos y categorías no ocupe toda la pantalla */
+    #tab-ingredients .food-filters__tree { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-md); }
+
+    /* Celular: tres líneas por alimento: nombre; categoría y kcal; macros. Acciones a la derecha de la primera */
+    #tab-ingredients .food-list .food-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+    #tab-ingredients .food-row__main {
+        grid-column: 1;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--space-sm);
+        row-gap: 2px;
+        padding: 8px 12px;
+        min-height: 0;
+    }
+    #tab-ingredients .food-row__name { grid-column: 1 / -1; grid-row: 1; flex-wrap: wrap; overflow: visible; }
+    #tab-ingredients .food-row__text { white-space: normal; overflow: visible; text-overflow: clip; }
+    #tab-ingredients .food-row__main .category-badge { display: inline-block; grid-column: 1; grid-row: 2; justify-self: start; }
+    #tab-ingredients .food-row__main .food-row__kcal { grid-column: 2; grid-row: 2; justify-self: end; }
+    #tab-ingredients .food-row__main .food-row__macros { display: block; grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+    #tab-ingredients .food-row .food-row__actions { grid-column: 2; grid-row: 1; padding: 6px 10px 0 0; justify-content: flex-end; }
+    #tab-ingredients .allergen-chip--extra { display: inline-block; }
+    #tab-ingredients .allergen-chip--more { display: none; }
+}
+
+/* ---- Alimentos: ancho completo (como Recetas), franja en una línea y celular con filtros colapsados ---- */
+.main:has(#tab-ingredients.active) { max-width: none; }
+
+#tab-ingredients .ingredients__actions { flex: 0 0 auto; flex-wrap: nowrap; }
+#tab-ingredients .ingredients__actions .btn { flex: 0 0 auto; }
+#tab-ingredients .ingredients__filters-toggle { display: none; }
+
+/* Línea de chips y nota: una sola línea */
+#tab-ingredients .ingredients__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+    margin-bottom: var(--space-sm);
+    min-height: 0;
+}
+#tab-ingredients .ingredients__meta .food-filters__chips { margin: 0; }
+#tab-ingredients .ingredients__meta .food-list__note { margin: 0; margin-left: auto; text-align: right; }
+
+/* Textos cortos de los botones: solo en celular */
+#tab-ingredients .btn__short { display: none; }
+
+@media (max-width: 900px) {
+    #tab-ingredients .ingredients__filters-toggle { display: inline-flex; }
+    #tab-ingredients #ingredient-filters { display: none; }
+    #tab-ingredients .ingredients.ingredients--filters-open #ingredient-filters { display: block; }
+}
+
+@media (max-width: 768px) {
+    #tab-ingredients .ingredients__actions {
+        flex: 1 1 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+    #tab-ingredients .ingredients__actions .btn { padding: 4px 6px; font-size: 12px; justify-content: center; min-width: 0; }
+    #tab-ingredients .btn__long { display: none; }
+    #tab-ingredients .btn__short { display: inline; }
+    #tab-ingredients .ingredients__search { flex: 1 1 auto; }
+    #tab-ingredients .ingredients__filters-toggle { flex: 0 0 auto; }
+}

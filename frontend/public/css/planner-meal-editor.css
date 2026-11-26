@@ -1,0 +1,15 @@
+/* Editor de la comida (3b-2b): en celular la cantidad y su unidad van juntas, la tabla no se aprieta */
+.planner-meal-editor__total { margin-bottom: 12px; }
+.planner-meal-editor__item { border-top: 1px solid var(--color-border, #e5e5e5); padding: 12px 0; }
+.planner-meal-editor__lines { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.planner-meal-editor__lines td { padding: 4px 6px 4px 0; vertical-align: middle; }
+.planner-meal-editor__lines td:first-child { word-break: break-word; }
+.planner-meal-editor__grams { width: 5.5em; display: inline-block; }
+.planner-meal-editor__kcal { white-space: nowrap; color: var(--color-text-light, #666); }
+.planner-meal-editor__item > .planner-meal-editor__grams,
+.planner-meal-editor__item > .planner-meal-editor__kcal { margin: 0 6px; }
+.planner-meal-editor__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.planner-meal-editor__picker { margin-top: 16px; }
+@media (max-width: 480px) {
+    .planner-meal-editor__grams { width: 4.5em; }
+}

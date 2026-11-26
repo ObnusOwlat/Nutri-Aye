@@ -1,0 +1,99 @@
+/* print-a11y.css - Accesibilidad, contraste, horizontal y modo oscuro (la impresión está en print-docs.css) */
+
+/* ===========================================
+   ACCESSIBILITY - Reduced Motion
+   =========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===========================================
+   HIGH CONTRAST MODE
+   =========================================== */
+
+@media (prefers-contrast) {
+    :root {
+        --color-border: #666;
+        --color-text-light: #555;
+    }
+    
+    .btn {
+        border: 2px solid currentColor;
+    }
+    
+    .card,
+    .day-card,
+    .meal-slot {
+        border: 2px solid var(--color-text);
+    }
+}
+
+/* ===========================================
+   LANDSCAPE MOBILE
+   =========================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .header {
+        position: relative;
+        padding: var(--space-xs) var(--space-md);
+    }
+    
+    .header__title {
+        font-size: var(--font-size-md);
+    }
+    
+    .tabs {
+        position: relative;
+        top: 0;
+    }
+    
+    .tabs__container {
+        padding: var(--space-xs) var(--space-md);
+    }
+    
+    .tabs__tab {
+        padding: var(--space-xs) var(--space-md);
+    }
+    
+    .tabs__icon {
+        display: inline;
+        margin-bottom: 0;
+        margin-right: var(--space-xs);
+    }
+    
+    .main {
+        min-height: auto;
+        padding: var(--space-sm);
+    }
+    
+    .week-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ===========================================
+   DARK MODE (Optional - for future)
+   =========================================== */
+
+/* 
+   To enable dark mode, uncomment and adjust:
+   
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #121212;
+        --color-bg-alt: #1E1E1E;
+        --color-bg-dark: #FAFAFA;
+        --color-text: #E0E0E0;
+        --color-text-light: #9E9E9E;
+        --color-border: #333;
+        --color-border-dark: #555;
+    }
+}
+*/

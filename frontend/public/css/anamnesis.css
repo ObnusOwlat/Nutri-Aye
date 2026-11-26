@@ -1,0 +1,74 @@
+/* Anamnesis (historia clínica): the form in the Word's order, in columns */
+.anamnesis { --anam-top: 56px; }
+/* Title, keyboard hint and actions */
+.anamnesis__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.anamnesis__head h4 { margin: 0; }
+.anamnesis__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.anam-hint { flex: 1 1 320px; margin: 0; text-align: center; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.anam-hint kbd { display: inline-block; min-width: 1.5em; padding: 1px 6px; border: 1px solid var(--color-border-dark); border-bottom-width: 2px; border-radius: var(--radius-sm); background: var(--color-bg-card); color: var(--color-text); font: inherit; font-weight: 600; text-align: center; }
+
+/* Index of sections: stays under the app's header */
+.anam-nav { position: sticky; top: var(--anam-top); z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; margin-bottom: 8px; background: var(--color-bg); scrollbar-width: thin; }
+.anam-nav__item { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-bg-card); color: var(--color-text); font: inherit; font-size: var(--font-size-sm); cursor: pointer; }
+.anam-nav__item:hover { border-color: var(--color-primary); }
+.anam-nav__count { font-size: var(--font-size-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.anam-nav__item.is-started { border-color: var(--color-warning); }
+.anam-nav__item.is-complete { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-text-inverse); }
+.anam-nav__item.is-complete .anam-nav__count { color: inherit; }
+
+.anam-section { border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-card); padding: 12px 16px 16px; margin: 0 0 12px; min-width: 0; scroll-margin-top: calc(var(--anam-top) + var(--anam-head, 84px)); }
+.anam-section__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.anam-section__head h5 { margin: 0; font-size: var(--font-size-md); }
+
+/* Questions in as many columns as fit; --wide takes the whole row */
+.anam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px 16px; align-items: end; }
+.anam-grid--rows { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 2px 24px; align-items: start; }
+.anam-field--wide, .anam-sub, .anam-note { grid-column: 1 / -1; }
+.anam-field { display: grid; gap: 4px; min-width: 0; }
+.anam-field[hidden], .anam-line__more[hidden] { display: none; }
+.anam-field__label { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.anam-field .form-input { width: 100%; }
+.anam-field--inline { grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.anam-grid--rows .anam-field--inline { padding: 4px 0; border-bottom: 1px solid var(--color-border); }
+.anam-sub { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--color-border); font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.anam-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.anam-note { margin: 0; font-style: italic; font-size: var(--font-size-sm); }
+.anam-num { display: flex; align-items: center; gap: 6px; }
+.anam-num .form-input { flex: 0 1 6.5rem; min-width: 4.5rem; }
+.anam-unit { font-size: var(--font-size-sm); color: var(--color-text-muted); white-space: nowrap; }
+
+/* Sí/No as a short dropdown (S or N on the keyboard); green when Sí */
+.anam-field .anam-yn, .anam-yn { width: 5.5rem; flex: 0 0 auto; padding-top: 4px; padding-bottom: 4px; }
+.anam-yn:has(option[value="si"]:checked) { border-color: var(--color-primary); background-color: var(--color-primary-light); font-weight: 600; }
+.anam-yn:has(option[value=""]:checked) { color: var(--color-text-muted); }
+
+/* Options of a choice as pills: the whole pill is the target */
+.anam-radios { display: flex; flex-wrap: wrap; gap: 6px; }
+.anam-radios label { position: relative; display: inline-flex; cursor: pointer; }
+.anam-radios input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.anam-radios span { padding: 4px 14px; border: 1px solid var(--color-border-dark); border-radius: var(--radius-full); background: var(--color-bg-card); font-size: var(--font-size-sm); line-height: 1.4; user-select: none; }
+.anam-radios input:checked + span { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+.anam-radios input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* One line per disease or substance: name, Sí/No, and the detail only when Sí */
+.anam-lines { display: grid; gap: 2px; }
+.anam-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 5px 0; border-bottom: 1px solid var(--color-border); min-width: 0; }
+.anam-line__name { flex: 1 1 130px; font-weight: 500; }
+.anam-line__more { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.anam-line__more .form-input { flex: 1 1 110px; min-width: 0; }
+
+.anam-patient { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--font-size-sm); }
+.anam-clinical { margin: 4px 0; }
+
+/* Save bar: always in sight at the bottom */
+.anamnesis__bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 16px; margin: 0 -4px; border: 1px solid var(--color-border); border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--color-bg-card); box-shadow: var(--shadow-md); }
+.anamnesis__status { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.anamnesis__status.is-dirty { color: var(--color-warning-ink); font-weight: 600; }
+
+@media (hover: none), (max-width: 720px) {
+    .anam-hint { display: none; }   /* no keyboard on a phone */
+}
+@media (max-width: 720px) {
+    .anam-section { padding: 10px 12px 12px; }
+    .anamnesis__bar .btn { flex: 1 1 auto; }
+}

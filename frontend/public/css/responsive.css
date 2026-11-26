@@ -1,0 +1,266 @@
+/* responsive.css - Tablet, móvil y escritorio grande */
+
+/* ===========================================
+   RESPONSIVE.CSS - Responsive Styles
+   =========================================== */
+
+/* ===========================================
+   TABLET (768px - 1024px)
+   =========================================== */
+
+/* Tabs on the header's line: icons only when the labels don't fit */
+@media (max-width: 1360px) and (min-width: 768px) {
+    .tabs__label {
+        display: none;
+    }
+    
+    .tabs__tab {
+        padding: var(--space-sm);
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Week Grid - 2 columns on tablet */
+    .week-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Show only 2 days visible, horizontal scroll for rest */
+    .day-card {
+        break-inside: avoid;
+    }
+    
+    /* Header adjustments */
+    .header__title {
+        font-size: var(--font-size-lg);
+    }
+    
+    /* Planner header */
+    .planner__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    
+    .calorie-summary {
+        justify-content: space-between;
+    }
+    
+    /* Recipes grid */
+
+}
+
+/* ===========================================
+   MOBILE (< 768px)
+   =========================================== */
+
+@media (max-width: 767px) {
+    /* Base adjustments */
+    :root {
+        --space-md: 12px;
+        --space-lg: 16px;
+    }
+    
+    body {
+        font-size: var(--font-size-sm);
+    }
+    
+    h1 { font-size: var(--font-size-xl); }
+    h2 { font-size: var(--font-size-lg); }
+    
+    /* Header */
+    .header {
+        padding: var(--space-sm) var(--space-md);
+    }
+    
+    .header__container {
+        flex-wrap: wrap;
+    }
+    
+    .header__title {
+        font-size: var(--font-size-md);
+        flex: 1;
+    }
+    
+    .header__actions {
+        justify-content: flex-end;
+    }
+    
+    .header__actions .btn__text {
+        display: none;
+    }
+    
+    .header__actions .btn {
+        padding: var(--space-sm);
+    }
+    
+    /* Tabs: own row under the title and actions */
+    .tabs {
+        order: 3;
+        flex-basis: 100%;
+    }
+    
+    .tabs__container {
+        justify-content: space-between;
+    }
+    
+    .tabs__tab {
+        flex: 1;
+        padding: var(--space-sm) 2px;
+        min-width: 0;
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+    
+    .tabs__icon {
+        width: 24px;
+        height: 24px;
+        font-size: 18px;
+    }
+    
+    .tabs__label {
+        font-size: 10px;
+        text-align: center;
+    }
+    
+    /* Main content */
+    .main {
+        padding: var(--space-md);
+        min-height: calc(100vh - 150px);
+    }
+    
+    /* Week Grid - 1 column on mobile */
+    .week-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+    
+    /* Day card adjustments */
+    .day-card__content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+    }
+    
+    .day-card__calories {
+        width: 100%;
+        margin-bottom: var(--space-sm);
+    }
+    
+    .meal-slot {
+        flex: 1;
+        min-width: calc(50% - var(--space-xs));
+    }
+    
+    /* Planner header */
+    .planner__header {
+        gap: var(--space-sm);
+    }
+
+    
+    .calorie-summary {
+        width: 100%;
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    
+    .calorie-summary__item {
+        justify-content: space-between;
+    }
+    
+    .calorie-summary__input {
+        width: 100px;
+    }
+    
+    .planner__header > .btn {
+        width: 100%;
+    }
+    
+    /* Ingredients */
+    .ingredients__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .ingredients__actions {
+        width: 100%;
+    }
+    
+    .ingredients__actions .btn {
+        flex: 1;
+    }
+
+    
+    /* Recipes */
+    .recipes__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .recipes__header > .btn {
+        width: 100%;
+    }
+
+    
+    /* Category filter */
+    .category-filter {
+        justify-content: center;
+    }
+    
+    .category-filter__btn {
+        flex: 1;
+        text-align: center;
+        padding: var(--space-sm);
+    }
+    
+    /* Shopping */
+
+    
+    .shopping__actions .btn {
+        flex: 1;
+    }
+
+    
+    /* Modal */
+    .modal {
+        max-width: 95vw;
+        max-height: 85vh;
+    }
+    
+    .modal__body {
+        padding: var(--space-md);
+    }
+    
+    /* Toast */
+    .toast-container {
+        left: var(--space-md);
+        right: var(--space-md);
+        bottom: var(--space-md);
+    }
+    
+    .toast {
+        min-width: auto;
+        max-width: none;
+    }
+}
+
+/* ===========================================
+   LARGE DESKTOP (> 1400px)
+   =========================================== */
+
+@media (min-width: 1401px) {
+    /* Slightly larger spacing on big screens */
+    :root {
+        --space-lg: 28px;
+        --space-xl: 36px;
+    }
+    
+    /* Week grid could show more info */
+    .meal-slot {
+        min-height: 70px;
+    }
+    
+    .meal-slot__content {
+        font-size: var(--font-size-md);
+    }
+}

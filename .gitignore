@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# SQLite database (auto-created by the backend)
+backend/db/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Build output
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+foods-data/usda/
+tools/.venv/
+tools/models/
+tools/argos-index.json
+__pycache__/
+installer/.cache/
+installer/.stage/
+installer/dist/

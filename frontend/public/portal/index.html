@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2f6b4f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Mi plan">
+    <title>Mi plan · Nutri Aye</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="portal-day.css">
+    <link rel="stylesheet" href="portal-clave.css">
+</head>
+<body>
+    <header class="top">
+        <div class="brand" id="brand">Mi plan</div>
+        <button type="button" class="link-btn" id="mine" hidden>Mi clave</button>
+        <button type="button" class="link-btn" id="logout" hidden>Salir</button>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Secciones del día" hidden>
+        <button type="button" class="tab" data-view="comidas" aria-current="page">Comidas</button>
+        <button type="button" class="tab" data-view="ejercicios">Ejercicios</button>
+        <button type="button" class="tab" data-view="progreso">Progreso</button>
+        <button type="button" class="tab" data-view="compras">Compras</button>
+    </nav>
+
+    <main id="app">
+        <p class="muted">Cargando…</p>
+    </main>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="portal-api.js"></script>
+    <script src="portal-meals-ui.js"></script>
+    <script src="/js/dose-format.js"></script>
+    <script src="portal-day.js"></script>
+    <script src="rest-timer.js"></script>
+    <script src="portal-workout-sets.js"></script>
+    <script src="portal-workout.js"></script>
+    <script src="/js/weight-scale.js"></script>
+    <script src="/js/shopping-list.js"></script>
+    <script src="portal-push-ui.js"></script>
+    <script src="portal-records-ui.js"></script>
+    <script src="portal-progress-ui.js"></script>
+    <script src="portal-shopping-ui.js"></script>
+    <script src="portal-clave.js"></script>
+    <script src="portal.js"></script>
+</body>
+</html>

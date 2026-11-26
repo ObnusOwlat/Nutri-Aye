@@ -1,0 +1,266 @@
+/* Patient portal: phone first. 16px side gutter, no horizontal scroll, big tap targets. */
+
+:root {
+    --bg: #f6f7f4;
+    --surface: #ffffff;
+    --text: #1d2521;
+    --muted: #5d6963;
+    --line: #dfe4df;
+    --brand: #2f6b4f;
+    --brand-ink: #ffffff;
+    --alert-bg: #fdecea;
+    --alert-ink: #8a1f17;
+    --radius: 14px;
+    --gutter: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #111714;
+        --surface: #1a221e;
+        --text: #e8efea;
+        --muted: #a3b1a9;
+        --line: #2d3832;
+        --brand: #6fb591;
+        --brand-ink: #0f1a14;
+        --alert-bg: #3a1a17;
+        --alert-ink: #ffb4aa;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #111714;
+    --surface: #1a221e;
+    --text: #e8efea;
+    --muted: #a3b1a9;
+    --line: #2d3832;
+    --brand: #6fb591;
+    --brand-ink: #0f1a14;
+    --alert-bg: #3a1a17;
+    --alert-ink: #ffb4aa;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+[hidden] { display: none !important; }
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+main {
+    padding: 16px var(--gutter) 40px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+h1 { font-size: 24px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 26px 0 10px; }
+h3 { font-size: 19px; margin: 2px 0 4px; overflow-wrap: anywhere; }
+
+p { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.alert {
+    background: var(--alert-bg);
+    color: var(--alert-ink);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+}
+
+/* Buttons: at least 48px high */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--brand-ink);
+    width: 100%;
+    margin-top: 8px;
+}
+
+.link-btn {
+    background: none;
+    border: 0;
+    color: var(--brand);
+    font: inherit;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 4px;
+    cursor: pointer;
+}
+
+.login h1 { margin-bottom: 10px; }
+
+/* Choosing a consultorio: one big button per option, name over first name */
+.choice { width: 100%; margin-top: 8px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 16px; text-align: left; }
+.choice-org { font-weight: 700; overflow-wrap: anywhere; }
+
+/* Day navigation */
+.day-head { margin-bottom: 8px; }
+.greeting { margin-bottom: 14px; }
+.logo { display: block; max-height: 48px; max-width: 160px; margin-bottom: 10px; }
+
+.day-nav {
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    gap: 8px;
+}
+
+.day-label {
+    text-align: center;
+    font-weight: 600;
+    margin: 0;
+}
+
+.nav-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.nav-btn:disabled { opacity: .35; cursor: default; }
+
+/* Meals (read only) */
+.meal-type {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    margin: 0;
+}
+
+.ingredients {
+    margin: 10px 0 0;
+    padding-left: 20px;
+}
+
+.ingredients li { margin: 2px 0; }
+
+/* Exercises (tickable) */
+.exercises {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.exercise { margin-bottom: 10px; }
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 64px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.check input {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    margin: 2px 0 0;
+    accent-color: var(--brand);
+}
+
+.check input:disabled { cursor: default; }
+
+.check-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.check-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.check input:checked + .check-text .check-name {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.toast {
+    position: fixed;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+    z-index: 20;
+}
+
+@media (min-width: 720px) {
+    body { font-size: 18px; }
+}

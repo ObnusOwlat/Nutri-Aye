@@ -1,0 +1,13 @@
+/* Patient portal: password screens (enter with a password, forgot it, set it from the email link, "Mi clave") */
+.clave-form { display: grid; gap: 12px; margin-top: 12px; }
+.clave-field { display: grid; gap: 4px; }
+.clave-field label { font-weight: 600; font-size: 15px; }
+.clave-field input {
+    min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); font: inherit; width: 100%; box-sizing: border-box;
+}
+.clave-field input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.clave-sep { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin: 16px 0 4px; }
+.clave-sep::before, .clave-sep::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.clave-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+.clave-ok { background: var(--surface); border: 1px solid var(--brand); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }

@@ -1,0 +1,124 @@
+/* misc.css - Títulos de sección, carga, plantillas y utilidades */
+
+/* ===========================================
+   SECTION TITLE
+   =========================================== */
+
+.section-title {
+    font-size: var(--font-size-xl);
+    color: var(--color-text);
+}
+
+/* ===========================================
+   LOADING STATES
+   =========================================== */
+
+.skeleton {
+    background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-border) 50%, var(--color-bg) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===========================================
+   TEMPLATE MANAGER
+   =========================================== */
+
+.template-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.template-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+}
+
+.template-item:hover {
+    border-color: var(--color-primary);
+}
+
+.template-item--default {
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
+}
+
+.template-item__info {
+    flex: 1;
+}
+
+.template-item__info h4 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-md);
+}
+
+.template-item__info p {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.template-item__meta {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+.template-item__actions {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.template-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.template-badge--maintenance {
+    background: color-mix(in srgb, var(--color-tpl-maintenance) 15%, transparent);
+    color: var(--color-tpl-maintenance);
+}
+
+.template-badge--deficit {
+    background: color-mix(in srgb, var(--color-tpl-deficit) 15%, transparent);
+    color: var(--color-tpl-deficit);
+}
+
+.template-badge--bulking {
+    background: color-mix(in srgb, var(--color-tpl-bulking) 15%, transparent);
+    color: var(--color-tpl-bulking);
+}
+
+.template-badge--performance {
+    background: color-mix(in srgb, var(--color-tpl-performance) 15%, transparent);
+    color: var(--color-tpl-performance);
+}
+
+.template-badge--default {
+    background: rgba(47, 107, 79, 0.15);
+    color: var(--color-success);
+}
+
+/* ===========================================
+   HIDDEN UTILITY
+   =========================================== */
+
+.hidden {
+    display: none !important;
+}

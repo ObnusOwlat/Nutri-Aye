@@ -1,0 +1,228 @@
+/* recipes.css - Recetario (rows like Alimentos) and the recipe picker of the planner */
+
+/* ===========================================
+   RECETARIO
+   =========================================== */
+
+.recipes__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.recipes__bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-md);
+}
+.recipes__title { margin: 0; white-space: nowrap; }
+.recipes__search { display: flex; gap: var(--space-sm); flex: 1 1 240px; min-width: 0; }
+.recipes__search .form-input { flex: 1; min-width: 0; }
+
+/* Columna de filtros angosta (~220 px); el resto, la lista. Solo en Recetas: Alimentos conserva su columna */
+#recipes-list-view .recipes__layout { grid-template-columns: 220px minmax(0, 1fr); }
+
+/* Una fila por receta, unos 42-44 px: Comida · Nombre con alérgenos · Alimentos (cortado) · kcal · P·C·G · acciones */
+.recipe-row__main {
+    grid-template-columns: 104px minmax(180px, 1.3fr) minmax(160px, 1.4fr) 84px 150px;
+    gap: var(--space-sm);
+    padding: 5px var(--space-md);
+    min-height: 42px;
+    align-items: center;
+    font-size: var(--font-size-sm);
+    line-height: 1.3;
+    min-width: 0;
+}
+.recipe-row__main .category-badge { justify-self: start; white-space: nowrap; }
+.recipe-row__name {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow: hidden;
+}
+.recipe-row__name .food-row__name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.recipe-row__name .allergen-chip { flex-shrink: 0; white-space: nowrap; }
+.recipe-row .food-row__kcal,
+.recipe-row .food-row__macros { white-space: nowrap; }
+.recipe-row .food-row__macros { font-size: var(--font-size-xs); }
+.recipe-row__actions-compact .btn { padding: 2px 8px; font-size: 12px; }
+.recipe-row__name .allergen-chip { background: var(--color-danger-bg); color: var(--color-danger-dark); border-radius: 999px; padding: 0 6px; margin-left: 4px; font-size: var(--font-size-xs); font-weight: 600; }
+.recipe-row__foods {
+    display: block;
+    min-width: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Celular: tres líneas por receta. 1) nombre con alérgenos (se parte en varias si hace falta);
+   2) comida y kcal; 3) alimentos y macros. Las acciones quedan a la derecha de la primera línea.
+   Sin desplazamiento horizontal: todo ocupa el ancho de la pantalla. */
+@media (max-width: 768px) {
+    .recipe-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+    }
+    .recipe-row__main {
+        grid-column: 1;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--space-sm);
+        row-gap: 2px;
+        padding: 8px 12px;
+        min-height: 0;
+    }
+    .recipe-row__name {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+    .recipe-row__name .food-row__name {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    .recipe-row__main .category-badge { grid-column: 1; grid-row: 2; justify-self: start; }
+    .recipe-row__main .food-row__kcal { grid-column: 2; grid-row: 2; justify-self: end; }
+    .recipe-row__foods { grid-column: 1; grid-row: 3; }
+    .recipe-row__main .food-row__macros { grid-column: 2; grid-row: 3; justify-self: end; }
+    .recipe-row .food-row__actions {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 6px 10px 0 0;
+        justify-content: flex-end;
+    }
+    /* catalog.css oculta comida y macros en celular para Alimentos; aquí se muestran */
+    .recipe-row .recipe-row__main .category-badge { display: inline-block; }
+    .recipe-row .recipe-row__main .food-row__macros { display: block; }
+    #recipes-list-view .recipes__layout { grid-template-columns: 1fr; }
+    /* Filtros abiertos: dos columnas, para que la lista de alérgenos no ocupe toda la pantalla */
+    #recipe-filters .food-filters__tree { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-md); }
+}
+
+/* ===========================================
+   INGREDIENT SELECT MODAL
+   =========================================== */
+
+.ingredient-select__search {
+    margin-bottom: var(--space-md);
+}
+
+.ingredient-select__list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.ingredient-select__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ingredient-select__item:last-child {
+    border-bottom: none;
+}
+
+.ingredient-select__item:hover {
+    background-color: var(--color-bg);
+}
+
+.ingredient-select__item-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.ingredient-select__item-name {
+    font-weight: 500;
+}
+
+.ingredient-select__item-kcal {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.ingredient-select__item-nutrition {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.ingredient-select__item-macros {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-light);
+}
+
+/* Phone and tablet: filters folded behind the "Filtros" button */
+.recipes__filters-toggle { display: none; }
+@media (max-width: 900px) {
+    .recipes__filters-toggle { display: inline-flex; }
+    .recipes__search { order: 3; flex-basis: 100%; }
+    #recipe-filters { display: none; }
+    .recipes--filters-open #recipe-filters { display: block; }
+}
+
+/* ---- Auditoría visual ---- */
+/* En la ficha del paciente el chip rojo avisa "es alérgico a esto".
+   Acá sólo dice qué contiene la receta: es informativo, no una alarma.
+   Mismo componente, dos significados; en el recetario va neutro. */
+.recipe-row__name .allergen-chip {
+    background: var(--color-bg);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-border);
+    font-weight: 500;
+}
+
+/* El nivel de plan venía pegado al nombre ("... · 1100 kcal") y chocaba
+   con las calorías reales de la tarjeta. Va como etiqueta aparte. */
+.plan-tier {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recipe-list__more {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-md) 0;
+}
+
+.allergen-chip--more { font-weight: 600; }
+
+/* Alérgenos: en escritorio, tres chips y el «+N» con el resto en el título; en celular, todos */
+.allergen-chip--extra { display: none; }
+@media (max-width: 768px) {
+    .allergen-chip--extra { display: inline-block; }
+    .recipe-row__name .allergen-chip--more { display: none; }
+}
